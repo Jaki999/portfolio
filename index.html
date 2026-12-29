@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio de Jacobo Policella, diseño de interiores." />
+  <title>Jacobo Policella — Diseño de interiores</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <nav class="indice sobre-inicio" aria-label="Secciones">
+    <a class="logo" href="#inicio" aria-label="Jacobo Journal, volver al inicio">Jacobo<br>Journal</a>
+    <a href="#about">About me</a>
+    <a href="#enchinchada">Enchinchada</a>
+    <a href="#side-projects">Side projects</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <header class="inicio" id="inicio">
+    <p class="inicio-datos dato">[Lucio Jacobo Policella]<br>Diseño de interiores<br>Buenos Aires, Argentina<br>Actualizado <time class="actualizado">29.12.2026</time></p>
+    <p class="inicio-texto">Acá reúno mis proyectos, los de la facultad y los propios, de todas las disciplinas del diseño que me interesan.</p>
+    <h1 class="inicio-titulo">Portfolio<span class="dato">[2026]</span></h1>
+    <a class="inicio-bajar dato" href="#about">[Bajar ↓]</a>
+  </header>
+  <main>
+    <section class="portada" id="about" aria-label="About me">
+      <h2 class="nombre">Jacobo<br>Policella</h2>
+      <div class="perfil">
+        <!-- Foto: reemplazar este div por <div class="retrato"><img src="img/retrato.jpg" alt="Retrato"></div>. Pasa sola a blanco y negro. -->
+        <div class="retrato hueco" role="img" aria-label="Lugar para la foto"></div>
+        <p>Soy un estudiante de diseño de interiores. Me caracterizo por tomar la iniciativa y trabajar con autonomía, y entiendo la práctica como la mejor forma de aprender. Complemento la licenciatura con formación continua, para desarrollarme como profesional.</p>
+      </div>
+      <div class="columna">
+        <div class="bloque">
+          <h2>Formación</h2>
+          <div class="estudios">
+            <p>UADE — Lic. en Diseño de Interiores<br>Buenos Aires, Argentina<br>[4º año]</p>
+            <p>Escuela Técnica Roberto Rocca<br>Técnico electrónico<br>[2017 — 2023]</p>
+          </div>
+        </div>
+        <div class="bloque">
+          <h2>Experiencia</h2>
+          <!-- Un <p> por trabajo, del más reciente al más viejo -->
+          <div class="estudios">
+            <p>El Reto ScapeBox<br>Atención al cliente, caja y salas<br>[12.2024 — Actualidad]</p>
+            <p>Fundación Temaikèn — Prácticas<br>Mantenimiento eléctrico y mecánico<br>[07.2023 — 12.2023]</p>
+          </div>
+        </div>
+        <div class="bloque">
+          <h2>Idiomas</h2>
+          <p>Español — Nativo<br>Inglés — C1</p>
+        </div>
+      </div>
+      <div class="columna separada">
+        <div class="bloque">
+          <h2>Programas</h2>
+          <ul class="programas">
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/autocad.svg" alt="">AutoCAD</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/autodeskrevit.svg" alt="">Revit</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/rhinoceros.svg" alt="">Rhino</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/sketchup.svg" alt="">SketchUp</li>
+            <li><img src="img/d5.svg" alt="">D5 Render</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/adobephotoshop.svg" alt="">Photoshop</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/adobeillustrator.svg" alt="">Illustrator</li>
+            <li><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/figma.svg" alt="">Figma</li>
+          </ul>
+        </div>
+        <div class="bloque">
+          <h2>Contacto</h2>
+          <p>Mail: <a href="mailto:policellajacobo@gmail.com">policellajacobo@gmail.com</a><br>Instagram: <a href="https://www.instagram.com/jacobo.journal/" target="_blank" rel="noopener">@jacobo.journal</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Los proyectos de las dos galerías se cargan en proyectos.js -->
+    <section class="serie serie-grilla negro" id="enchinchada">
+      <header class="serie-titulo"><p class="dato">UADE — Lic. en Diseño de Interiores</p><h2>Enchinchada</h2></header>
+      <ul class="grilla" data-seccion="enchinchada"></ul>
+    </section>
+
+    <section class="serie" id="side-projects">
+      <header class="serie-titulo"><p class="dato">Proyectos propios</p><h2>Side projects</h2></header>
+      <div class="galeria" data-seccion="side-projects" data-sentido="derecha"></div>
+    </section>
+  </main>
+
+  <footer class="contacto negro" id="contacto">
+    <h2>Contacto</h2>
+    <dl class="ficha">
+      <div><dt>Mail</dt><dd><a href="mailto:policellajacobo@gmail.com">policellajacobo@gmail.com</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/jacobo.journal/" target="_blank" rel="noopener">@jacobo.journal</a></dd></div>
+      <div><dt>© 2026</dt><dd>Lucio Jacobo Policella</dd></div>
+    </dl>
+  </footer>
+  <dialog class="proyecto" aria-labelledby="proyecto-nombre">
+    <div class="proyecto-barra"><span class="proyecto-seccion"></span><button class="proyecto-cerrar dato" type="button">[Cerrar]</button></div>
+    <p class="proyecto-renglon renglon dato"><span class="proyecto-dato"></span><i></i><span class="proyecto-fecha"></span></p>
+    <div class="proyecto-cabeza">
+      <h2 id="proyecto-nombre"></h2>
+      <p class="proyecto-texto"></p>
+    </div>
+    <div class="proyecto-fotos"></div>
+    <a class="proyecto-sigue" href="#"><span class="renglon dato"><span>[Siguiente]</span><i></i><span class="sigue-fecha"></span></span><strong></strong></a>
+  </dialog>
+  <script src="sitio.js"></script>
+  <script src="pasos.js"></script>
+  <script src="proyectos.js"></script>
+  <script src="galeria.js"></script>
+</body>
+</html>

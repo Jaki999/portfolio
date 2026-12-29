@@ -1,0 +1,189 @@
+// Grilla de Enchinchada, galería de side projects que corre sola y ventana de proyecto. Los contenidos están en proyectos.js
+(() => {
+  const VELOCIDAD = 32; // píxeles por segundo
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const ventana = document.querySelector('.proyecto');
+
+  const crear = (tag, clase, texto) => {
+    const e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto) e.textContent = texto;
+    return e;
+  };
+  const foto = (src, alt, forma) => {
+    if (!src) {
+      const h = crear('div', 'foto hueco');
+      if (forma) h.style.aspectRatio = forma;
+      return h;
+    }
+    const i = crear('img', 'foto');
+    i.src = src; i.alt = alt; i.draggable = false;
+    if (forma) i.style.aspectRatio = forma;
+    return i;
+  };
+
+  const pieza = (seccion, p, forma) => {
+    const li = crear('li'), a = crear('a', 'pieza');
+    a.href = `#${seccion}/${p.id}`;
+    a.draggable = false;
+    const pie = crear('div', 'pieza-pie');
+    pie.append(crear('h3', '', p.nombre), crear('span', 'dato', p.fecha));
+    a.append(foto(p.fotos[0], '', forma), pie);
+    li.append(a);
+    return li;
+  };
+  const abrir = a => { history.pushState({ proyecto: true }, '', a.hash); mostrar(); };
+
+  /* ---------- Grilla ---------- */
+  document.querySelectorAll('.grilla').forEach(grilla => {
+    const seccion = grilla.dataset.seccion;
+    grilla.append(...PROYECTOS[seccion].map(p => pieza(seccion, p)));
+    grilla.addEventListener('click', e => {
+      const a = e.target.closest('a');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      abrir(a);
+    });
+  });
+
+  /* ---------- Galería ---------- */  document.querySelectorAll('.galeria').forEach(galeria => {
+    const seccion = galeria.dataset.seccion;
+    const sentido = galeria.dataset.sentido === 'derecha' ? 1 : -1;
+    const pista = crear('ul', 'pista');
+    galeria.append(pista);
+
+    const tanda = copia => PROYECTOS[seccion].map(p => {
+      const li = pieza(seccion, p, p.forma);
+      // Las copias solo sirven para que la cinta no se corte
+      if (copia) { li.setAttribute('aria-hidden', 'true'); li.firstChild.tabIndex = -1; }
+      return li;
+    });
+    pista.append(...tanda(false));
+
+    let largo = 0, x = 0, impulso = 0, marcha = 1;
+    let encima = false, foco = false, agarre = null, movido = 0, visible = false;
+
+    const medir = () => {
+      const n = PROYECTOS[seccion].length;
+      while (pista.children.length < n * 2) pista.append(...tanda(true));
+      largo = pista.children[n].offsetLeft - pista.children[0].offsetLeft;
+      while (largo && pista.children.length / n < Math.ceil(galeria.clientWidth / largo) + 1) pista.append(...tanda(true));
+    };
+    const ubicar = () => {
+      if (!largo) return;
+      x = ((x % largo) - largo) % largo;
+      pista.style.transform = `translate3d(${x}px,0,0)`;
+    };
+
+    galeria.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') encima = true; });
+    galeria.addEventListener('pointerleave', () => { encima = false; });
+    galeria.addEventListener('focusin', e => {
+      if (!e.target.matches(':focus-visible')) return;
+      foco = true;
+      galeria.scrollLeft = 0;
+      x = -e.target.parentElement.offsetLeft + pista.children[0].offsetLeft;
+      ubicar();
+    });
+    galeria.addEventListener('focusout', () => { foco = false; });
+    window.addEventListener('pointermove', () => { foco = false; }, { passive: true });
+
+    // Arrastre con mouse o dedo
+    galeria.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      agarre = { x: e.clientX, t: e.timeStamp }; movido = 0; impulso = 0;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!agarre) return;
+      const d = e.clientX - agarre.x, dt = Math.max(e.timeStamp - agarre.t, 1);
+      movido += Math.abs(d);
+      x += d;
+      impulso = impulso * .6 + (d / dt * 1000) * .4;
+      agarre = { x: e.clientX, t: e.timeStamp };
+      if (movido > 6) galeria.classList.add('agarrada');
+      ubicar();
+    });
+    const soltar = () => { agarre = null; galeria.classList.remove('agarrada'); };
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+    galeria.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      x -= e.deltaX;
+      ubicar();
+    }, { passive: false });
+    galeria.addEventListener('click', e => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      e.preventDefault();
+      if (movido > 6) { movido = 0; return; }
+      abrir(a);
+    });
+
+    new ResizeObserver(() => { medir(); ubicar(); }).observe(galeria);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(galeria);
+
+    let antes = performance.now();
+    requestAnimationFrame(function paso(ahora) {
+      const dt = Math.min((ahora - antes) / 1000, .1);
+      antes = ahora;
+      if (visible && !agarre && !ventana.open) {
+        // Nunca se detiene: con el mouse encima solo va más lenta, para poder leer y hacer clic
+        marcha += ((quieto || foco ? 0 : encima ? .4 : 1) - marcha) * Math.min(1, dt * 4);
+        impulso *= Math.exp(-dt * 3.5);
+        if (marcha > .002 || Math.abs(impulso) > 1) {
+          x += (sentido * VELOCIDAD * marcha + impulso) * dt;
+          ubicar();
+        }
+      }
+      requestAnimationFrame(paso);
+    });
+  });
+
+  /* ---------- Proyecto abierto ---------- */
+  const buscar = () => {
+    const [seccion, id] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const lista = Object.hasOwn(PROYECTOS, seccion) ? PROYECTOS[seccion] : [];
+    const i = lista.findIndex(p => p.id === id);
+    return i < 0 ? null : { seccion, p: lista[i], sigue: lista[(i + 1) % lista.length] };
+  };
+
+  function mostrar() {
+    const r = buscar();
+    if (!r) {
+      if (ventana.open) ventana.close();
+      document.documentElement.classList.remove('con-proyecto');
+      return;
+    }
+    const { seccion, p, sigue } = r;
+    ventana.querySelector('.proyecto-seccion').replaceChildren(seccion === 'enchinchada' ? 'Enchinchada' : 'Side projects', crear('span', '', ' / '), p.nombre);
+    ventana.querySelector('h2').textContent = p.nombre;
+    ventana.querySelector('.proyecto-dato').textContent = p.dato;
+    ventana.querySelector('.proyecto-fecha').textContent = p.fecha;
+    ventana.querySelector('.proyecto-texto').textContent = p.texto;
+    const fotos = p.fotos.length ? p.fotos.map((f, i) => foto(f, `${p.nombre}, imagen ${i + 1}`)) : [foto('', '', '16/9'), foto('', '', '4/3'), foto('', '', '4/3')];
+    ventana.querySelector('.proyecto-fotos').replaceChildren(...fotos);
+    const otro = ventana.querySelector('.proyecto-sigue');
+    otro.href = `#${seccion}/${sigue.id}`;
+    otro.querySelector('strong').textContent = sigue.nombre;
+    otro.querySelector('.sigue-fecha').textContent = sigue.fecha;
+    document.documentElement.classList.add('con-proyecto');
+    if (!ventana.open) ventana.showModal();
+    ventana.scrollTop = 0;
+  }
+  function cerrar() {
+    if (history.state?.proyecto) return history.back();
+    history.replaceState(null, '', location.pathname + location.search);
+    mostrar();
+  }
+  ventana.querySelector('.proyecto-cerrar').addEventListener('click', cerrar);
+  ventana.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
+  ventana.addEventListener('close', () => { if (buscar()) cerrar(); });
+  ventana.querySelector('.proyecto-sigue').addEventListener('click', e => {
+    e.preventDefault();
+    history.replaceState(history.state, '', e.currentTarget.hash);
+    mostrar();
+    ventana.querySelector('.proyecto-cerrar').focus();
+  });
+  window.addEventListener('popstate', mostrar);
+  mostrar();
+})();
