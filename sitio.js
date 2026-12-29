@@ -7,7 +7,7 @@ const secciones = enlaces.map(a => document.querySelector(a.hash));
 function actualizar() {
   const alFinal = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
   let actual = -1;
-  barra.classList.toggle('sobre-inicio', inicio.getBoundingClientRect().bottom > BARRA);
+  barra.classList.toggle('sobre-inicio', inicio.getBoundingClientRect().bottom > BARRA + 4);
   secciones.forEach((s, i) => { if (s.getBoundingClientRect().top <= BARRA + 80) actual = i; });
   if (alFinal) actual = secciones.length - 1;
   enlaces.forEach((a, i) => i === actual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
