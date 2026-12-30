@@ -67,6 +67,9 @@ mark{padding:.08em .2em;margin:0 -.2em;-webkit-box-decoration-break:clone;box-de
 .contacto dd{font-size:clamp(17px,3.1vw,52px);line-height:1.3;letter-spacing:-.04em}
 
 /* Proyecto abierto */
+.proyecto.cerrando{animation:cerrar .65s cubic-bezier(.65,0,.35,1) forwards;pointer-events:none}
+.proyecto::backdrop{background:none}
+@keyframes cerrar{to{transform:translateY(100%)}}
 .proyecto-barra{font-size:13px;letter-spacing:0;background:var(--paper)}
 .proyecto-cerrar{border:0;background:var(--acid)}
 /* Primera pantalla: título, foto a la izquierda, ficha y texto a la derecha. La foto entra entera, sin recorte */

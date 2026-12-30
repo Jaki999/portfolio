@@ -189,13 +189,26 @@
     return i < 0 ? null : { seccion, p: lista[i], sigue: lista[(i + 1) % lista.length] };
   };
 
+  // Al cerrar, el proyecto baja (animación "cerrar" de mono.css) y desaparece cuando termina de bajar
+  const ESPERA_MAXIMA = 2500; // por si el navegador nunca avisa que terminó
+  let bajando = 0, volviendo = false;
+  const quitar = () => {
+    clearTimeout(bajando); bajando = 0;
+    if (ventana.open) ventana.close();
+    ventana.classList.remove('cerrando');
+    document.documentElement.classList.remove('con-proyecto');
+  };
+  ventana.addEventListener('animationend', e => { if (bajando && e.target === ventana && e.animationName === 'cerrar') quitar(); });
   function mostrar() {
+    volviendo = false;
     const r = buscar();
     if (!r) {
-      if (ventana.open) ventana.close();
-      document.documentElement.classList.remove('con-proyecto');
+      if (!ventana.open || quieto) return quitar();
+      if (!bajando) { ventana.classList.add('cerrando'); bajando = setTimeout(quitar, ESPERA_MAXIMA); }
       return;
     }
+    clearTimeout(bajando); bajando = 0;
+    ventana.classList.remove('cerrando');
     const { seccion, p, sigue } = r;
     ventana.querySelector('.proyecto-seccion').replaceChildren(seccion === 'enchinchada' ? 'Enchinchada' : 'Side projects', crear('span', '', ' / '), p.nombre);
     ventana.querySelector('h2').textContent = p.nombre;
@@ -217,13 +230,14 @@
     ventana.scrollTop = 0;
   }
   function cerrar() {
-    if (history.state?.proyecto) return history.back();
+    if (bajando || volviendo) return; // un doble clic no tiene que volver dos veces
+    if (history.state?.proyecto) { volviendo = true; return history.back(); }
     history.replaceState(null, '', location.pathname + location.search);
     mostrar();
   }
   ventana.querySelector('.proyecto-cerrar').addEventListener('click', cerrar);
   ventana.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
-  ventana.addEventListener('close', () => { if (buscar()) cerrar(); });
+  ventana.addEventListener('close', () => { if (!ventana.open && buscar()) cerrar(); });
   ventana.querySelector('.proyecto-sigue').addEventListener('click', e => {
     e.preventDefault();
     history.replaceState(history.state, '', e.currentTarget.hash);
