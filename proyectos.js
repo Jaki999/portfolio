@@ -20,18 +20,17 @@ const PROYECTOS = {
   ],
   'side-projects': [
     {
-      id: 'esquicio-renderizado', nombre: 'Esquicio renderizado', dato: 'Cocina / Dormitorio', fecha: '30.12.2025', forma: '7/5',
+      id: 'esquicio-renderizado', nombre: 'Esquicio renderizado', dato: 'Cocina / Dormitorio', fecha: '30.11.2025', forma: '7/5',
       ficha: [
         ['Tipo', 'Esquicio de renders'],
-        ['Fecha', '30.12.2025'],
+        ['Fecha', '30.11.2025'],
         ['Duración', '[3 horas]'],
-        ['Ambientes', 'Cocina / Dormitorio'],
         ['Programas', 'SketchUp / D5 Render']
       ],
       texto: [
-        'La búsqueda fue armar un mundo: *un material board, dos espacios y tres horas de límite.*',
-        'La cocina y el dormitorio son ambientes distintos que salen del mismo material board. La madera oscura y el piso espigado arman la base, el acero y el lino la aclaran, y el celeste queda como acento.',
-        'La luz entra baja y de costado en las dos escenas, para que se note la textura de cada material y los dos espacios se lean como parte de la misma casa.'
+        'Este proyecto es un esquicio de renderizado con un límite de 3 horas. La búsqueda fue *generar un material board y aplicarlo en dos espacios* dentro de ese tiempo.',
+        'La madera oscura y el piso herringbone arman la base, el acero y el lino la aclaran, y el celeste es el acento que marca los dos espacios.',
+        'La cocina y el dormitorio son ambientes distintos, pero se leen como parte de la misma casa.'
       ],
       fotos: [
         { src: 'img/esquicio-cocina.jpg', pie: 'Cocina' },
@@ -41,7 +40,7 @@ const PROYECTOS = {
             ['Madera oscura veteada', 'Muebles', 20.8, 15.1, 'claro'],
             ['Pintura color crudo', 'Paredes', 32.9, 8.6],
             ['Acero inoxidable arenado', 'Mesada y salpicadero', 80.6, 23.6],
-            ['Madera espigada', 'Piso', 55.4, 57.3, 'claro'],
+            ['Madera herringbone', 'Piso', 55.4, 57.3, 'claro'],
             ['Lino natural', 'Ropa de cama', 12.9, 69.1],
             ['Lino tostado', 'Cortinas', 17.1, 74.3, 'claro'],
             ['Esterilla', 'Respaldo de la silla', 78.9, 15.1],

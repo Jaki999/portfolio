@@ -91,6 +91,8 @@ mark{padding:.08em .2em;margin:0 -.2em;-webkit-box-decoration-break:clone;box-de
 .proyecto-fotos figure{flex:calc(var(--r,1.333)*100) 1 calc(var(--r,1.333)*26%)}
 /* Material board: la foto numerada con el mismo ancho que la de arriba y la lista en la columna de la ficha */
 .board{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,min(56%,var(--foto-alto)*1.4)) minmax(0,1fr);gap:var(--calle);align-items:end}
+/* Tope de ancho: la imagen mide 922 px y más grande pierde nitidez */
+.board figure{width:74%;max-width:760px}
 .board-foto{position:relative}
 .board-numero{position:absolute;padding:2px;font-weight:var(--bold);font-size:12px;line-height:1;cursor:default}
 .board-numero.claro{color:var(--paper)}
@@ -122,6 +124,7 @@ mark{padding:.08em .2em;margin:0 -.2em;-webkit-box-decoration-break:clone;box-de
   .proyecto-fotos{gap:32px}
   .proyecto-fotos figure{flex:1 1 100%}
   .board{grid-template-columns:minmax(0,1fr);gap:18px}
+  .board figure{width:100%}
   .board-numero{padding:1px;font-size:10px}
   .board-lista{margin:0;font-size:12px}
   .board-lista li{gap:10px;padding:5px 0}
