@@ -8,8 +8,9 @@
   <link rel="icon" href="img/icono.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="img/icono.png" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap" />
   <link rel="stylesheet" href="estilos.css" />
+  <link rel="stylesheet" href="mono.css" />
 </head>
 <body>
   <nav class="indice sobre-inicio" aria-label="Secciones">
@@ -21,17 +22,18 @@
   </nav>
   <header class="inicio" id="inicio">
     <p class="inicio-datos dato">[Lucio Jacobo Policella]<br>Diseño de interiores<br>Buenos Aires, Argentina<br>Actualizado <time class="actualizado">29.12.2026</time></p>
-    <p class="inicio-texto">Acá reúno mis proyectos, los de la facultad y los propios, de todas las disciplinas del diseño que me interesan.</p>
-    <h1 class="inicio-titulo">Portfolio<span class="dato">[2026]</span></h1>
+    <p class="inicio-texto">Acá reúno mis proyectos, los de la facultad y los propios, de <mark>todas las disciplinas del diseño</mark> que me interesan.</p>
+    <canvas class="arte" aria-hidden="true"></canvas>
+    <h1 class="inicio-titulo">Jacobo<br>Journal</h1>
     <a class="inicio-bajar dato" href="#about">[Bajar ↓]</a>
   </header>
   <main>
-    <section class="portada" id="about" aria-label="About me">
-      <h2 class="nombre">Jacobo<br>Policella</h2>
+    <section class="portada negro" id="about" aria-label="About me">
+      <h2 class="nombre">Jacobo Policella</h2>
       <div class="perfil">
         <!-- Foto: reemplazar este div por <div class="retrato"><img src="img/retrato.jpg" alt="Retrato"></div>. Pasa sola a blanco y negro. -->
         <div class="retrato hueco" role="img" aria-label="Lugar para la foto"></div>
-        <p>Soy un estudiante de diseño de interiores. Me caracterizo por tomar la iniciativa y trabajar con autonomía, y entiendo la práctica como la mejor forma de aprender. Complemento la licenciatura con formación continua, para desarrollarme como profesional.</p>
+        <p>Soy un estudiante de diseño de interiores. Me caracterizo por tomar la iniciativa y trabajar con autonomía, y entiendo <mark>la práctica como la mejor forma de aprender</mark>. Complemento la licenciatura con formación continua, para desarrollarme como profesional.</p>
       </div>
       <div class="columna">
         <div class="bloque">
@@ -76,18 +78,18 @@
     </section>
 
     <!-- Los proyectos de las dos galerías se cargan en proyectos.js -->
-    <section class="serie serie-grilla negro" id="enchinchada">
+    <section class="serie serie-grilla" id="enchinchada">
       <header class="serie-titulo"><p class="dato">UADE — Lic. en Diseño de Interiores</p><h2>Enchinchada</h2></header>
       <ul class="grilla" data-seccion="enchinchada"></ul>
     </section>
 
-    <section class="serie" id="side-projects">
+    <section class="serie negro" id="side-projects">
       <header class="serie-titulo"><p class="dato">Proyectos propios</p><h2>Side projects</h2></header>
       <div class="galeria" data-seccion="side-projects" data-sentido="derecha"></div>
     </section>
   </main>
 
-  <footer class="contacto negro" id="contacto">
+  <footer class="contacto" id="contacto">
     <h2>Contacto</h2>
     <dl class="ficha">
       <div><dt>Mail</dt><dd><a href="mailto:policellajacobo@gmail.com">policellajacobo@gmail.com</a></dd></div>
@@ -97,17 +99,22 @@
   </footer>
   <dialog class="proyecto" aria-labelledby="proyecto-nombre">
     <div class="proyecto-barra"><span class="proyecto-seccion"></span><button class="proyecto-cerrar dato" type="button">[Cerrar]</button></div>
-    <p class="proyecto-renglon renglon dato"><span class="proyecto-dato"></span><i></i><span class="proyecto-fecha"></span></p>
     <div class="proyecto-cabeza">
       <h2 id="proyecto-nombre"></h2>
-      <p class="proyecto-texto"></p>
+      <div class="proyecto-portada"></div>
+      <div class="proyecto-info">
+        <dl class="proyecto-ficha dato"></dl>
+        <div class="proyecto-texto"></div>
+      </div>
     </div>
     <div class="proyecto-fotos"></div>
     <a class="proyecto-sigue" href="#"><span class="renglon dato"><span>[Siguiente]</span><i></i><span class="sigue-fecha"></span></span><strong></strong></a>
   </dialog>
   <script src="sitio.js"></script>
+  <script src="marca.js"></script>
   <script src="pasos.js"></script>
   <script src="proyectos.js"></script>
   <script src="galeria.js"></script>
+  <script src="arte.js"></script>
 </body>
 </html>

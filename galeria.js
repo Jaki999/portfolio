@@ -22,13 +22,33 @@
     return i;
   };
 
+  // Una foto puede ser solo la ruta o { src, pie }
+  const datos = f => typeof f === 'string' ? { src: f } : f || {};
+  // Foto con epígrafe. --r es la proporción: con eso el CSS hace que las fotos de una misma fila midan lo mismo de alto
+  const figura = (f, nombre, forma) => {
+    const { src, pie, fondoBlanco } = datos(f), e = crear('figure', fondoBlanco && 'fundida'), i = foto(src, pie ? `${nombre}: ${pie}` : nombre, forma);
+    if (src) {
+      const medir = () => e.style.setProperty('--r', i.naturalWidth / i.naturalHeight);
+      if (i.complete && i.naturalWidth) medir(); else i.addEventListener('load', medir);
+    }
+    e.append(i);
+    if (pie) e.append(crear('figcaption', 'dato', pie));
+    return e;
+  };
+  // Lo que va entre *asteriscos* sale resaltado
+  const parrafo = texto => {
+    const p = crear('p');
+    p.append(...texto.split('*').map((s, i) => i % 2 ? crear('mark', '', s) : s));
+    return p;
+  };
+
   const pieza = (seccion, p, forma) => {
     const li = crear('li'), a = crear('a', 'pieza');
     a.href = `#${seccion}/${p.id}`;
     a.draggable = false;
     const pie = crear('div', 'pieza-pie');
     pie.append(crear('h3', '', p.nombre), crear('span', 'dato', p.fecha));
-    a.append(foto(p.fotos[0], '', forma), pie);
+    a.append(foto(datos(p.fotos[0]).src, '', forma), pie);
     li.append(a);
     return li;
   };
@@ -157,11 +177,15 @@
     const { seccion, p, sigue } = r;
     ventana.querySelector('.proyecto-seccion').replaceChildren(seccion === 'enchinchada' ? 'Enchinchada' : 'Side projects', crear('span', '', ' / '), p.nombre);
     ventana.querySelector('h2').textContent = p.nombre;
-    ventana.querySelector('.proyecto-dato').textContent = p.dato;
-    ventana.querySelector('.proyecto-fecha').textContent = p.fecha;
-    ventana.querySelector('.proyecto-texto').textContent = p.texto;
-    const fotos = p.fotos.length ? p.fotos.map((f, i) => foto(f, `${p.nombre}, imagen ${i + 1}`)) : [foto('', '', '16/9'), foto('', '', '4/3'), foto('', '', '4/3')];
-    ventana.querySelector('.proyecto-fotos').replaceChildren(...fotos);
+    ventana.querySelector('.proyecto-ficha').replaceChildren(...(p.ficha || [['Tipo', p.dato], ['Fecha', p.fecha]]).map(([a, b]) => {
+      const fila = crear('div');
+      fila.append(crear('dt', '', a), crear('dd', '', b));
+      return fila;
+    }));
+    ventana.querySelector('.proyecto-texto').replaceChildren(...[].concat(p.texto).map(parrafo));
+    const [primera, ...resto] = p.fotos.length ? p.fotos.map(f => figura(f, p.nombre)) : ['7/5', '4/3', '4/3'].map(f => figura('', '', f));
+    ventana.querySelector('.proyecto-portada').replaceChildren(primera);
+    ventana.querySelector('.proyecto-fotos').replaceChildren(...resto);
     const otro = ventana.querySelector('.proyecto-sigue');
     otro.href = `#${seccion}/${sigue.id}`;
     otro.querySelector('strong').textContent = sigue.nombre;
