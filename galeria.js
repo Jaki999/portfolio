@@ -33,7 +33,29 @@
     }
     e.append(i);
     if (pie) e.append(crear('figcaption', 'dato', pie));
-    return e;
+    return datos(f).materiales ? board(e, i, datos(f).materiales) : e;
+  };
+  // Material board: números sobre la foto y, al costado, el nombre de cada material. Al señalar uno se marcan los dos
+  const board = (e, i, materiales) => {
+    const caja = crear('div', 'board'), marco = crear('div', 'board-foto'), lista = crear('ol', 'board-lista');
+    i.replaceWith(marco);
+    marco.append(i);
+    materiales.forEach(([nombre, uso, x, y, claro], n) => {
+      const numero = String(n + 1).padStart(2, '0');
+      const punto = crear('span', claro ? 'board-numero claro' : 'board-numero', numero), li = crear('li');
+      punto.style.left = `${x}%`; punto.style.top = `${y}%`;
+      punto.setAttribute('aria-hidden', 'true');
+      const num = crear('b', '', numero), texto = crear('span', '', nombre);
+      li.append(num, texto, crear('small', '', uso));
+      for (const el of [punto, li]) {
+        el.addEventListener('pointerenter', () => { punto.classList.add('marcado'); li.classList.add('marcado'); });
+        el.addEventListener('pointerleave', () => { punto.classList.remove('marcado'); li.classList.remove('marcado'); });
+      }
+      marco.append(punto);
+      lista.append(li);
+    });
+    caja.append(e, lista);
+    return caja;
   };
   // Lo que va entre *asteriscos* sale resaltado
   const parrafo = texto => {

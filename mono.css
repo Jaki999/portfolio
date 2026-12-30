@@ -86,6 +86,17 @@ mark{padding:.08em .2em;margin:0 -.2em;-webkit-box-decoration-break:clone;box-de
 /* Las demás, de a dos por fila: el ancho sale de la proporción y así todas miden lo mismo de alto */
 .proyecto-fotos{display:flex;flex-wrap:wrap;gap:var(--calle) var(--gap);padding-bottom:var(--calle)}
 .proyecto-fotos figure{flex:calc(var(--r,1.333)*100) 1 calc(var(--r,1.333)*26%)}
+/* Material board: la foto numerada con el mismo ancho que la de arriba y la lista en la columna de la ficha */
+.board{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,min(56%,var(--foto-alto)*1.4)) minmax(0,1fr);gap:var(--calle);align-items:end}
+.board-foto{position:relative}
+.board-numero{position:absolute;padding:2px;font-weight:var(--bold);font-size:12px;line-height:1;cursor:default}
+.board-numero.claro{color:var(--paper)}
+.board-numero.marcado{background:var(--acid);color:var(--ink)}
+.board-lista{margin:0 0 30px;padding:0;list-style:none;font-size:13px;line-height:1.5}
+.board-lista li{display:grid;grid-template-columns:3ch minmax(0,1.2fr) minmax(0,1fr);gap:16px;padding:7px 0;text-transform:uppercase;cursor:default}
+.board-lista b{font-weight:var(--bold)}
+.board-lista small{font-size:inherit}
+.board-lista .marcado span{background:var(--acid);color:var(--ink);box-shadow:0 0 0 3px var(--acid);justify-self:start}
 .proyecto-sigue strong{font-size:clamp(28px,3.4vw,56px)}
 .proyecto-sigue:hover{background:var(--acid);color:var(--ink)}
 .proyecto-sigue:hover strong{color:inherit}
@@ -107,4 +118,8 @@ mark{padding:.08em .2em;margin:0 -.2em;-webkit-box-decoration-break:clone;box-de
   .proyecto-texto{font-size:15px}
   .proyecto-fotos{gap:32px}
   .proyecto-fotos figure{flex:1 1 100%}
+  .board{grid-template-columns:minmax(0,1fr);gap:18px}
+  .board-numero{padding:1px;font-size:10px}
+  .board-lista{margin:0;font-size:12px}
+  .board-lista li{gap:10px;padding:5px 0}
 }

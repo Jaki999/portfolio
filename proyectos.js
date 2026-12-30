@@ -7,6 +7,7 @@
 //   fotos:  ['img/casa-1.jpg', 'img/casa-2.jpg']; la primera es la que se ve en la página
 //           para ponerle epígrafe a una foto: { src: 'img/casa-1.jpg', pie: 'Cocina' }
 //           si la foto tiene fondo blanco, sumarle fondoBlanco: true y se funde con el color de la página
+//           para un material board, sumarle materiales: [['Nombre', 'Dónde va', x, y]], con x e y en % sobre la foto; 'claro' al final si el número va sobre algo oscuro
 //   forma:  solo en side projects, proporción de la foto en la galería: '4/3' apaisada, '3/4' vertical, '1/1' cuadrada
 // En Enchinchada las fotos se recortan solas, desde el centro, para que todas entren en una pantalla.
 // Mientras no haya fotos se muestra un recuadro con una cruz.
@@ -25,17 +26,29 @@ const PROYECTOS = {
         ['Fecha', '30.12.2025'],
         ['Duración', '[3 horas]'],
         ['Ambientes', 'Cocina / Dormitorio'],
-        ['Materiales', 'Madera oscura / Acero arenado / Lino / Esterilla'],
         ['Programas', 'SketchUp / D5 Render']
       ],
       texto: [
-        'Un ejercicio con límite de tiempo: *tres horas para llevar un moodboard a dos ambientes.*',
-        'La cocina y el dormitorio comparten la misma paleta. La madera oscura y el piso espigado arman la base, el acero y el lino la aclaran, y el celeste queda como acento: la banqueta en la cocina, los tiradores del placard en el dormitorio.',
-        'La luz entra baja y de costado en las dos escenas, para que se note la textura de cada material.'
+        'La búsqueda fue armar un mundo: *un material board, dos espacios y tres horas de límite.*',
+        'La cocina y el dormitorio son ambientes distintos que salen del mismo material board. La madera oscura y el piso espigado arman la base, el acero y el lino la aclaran, y el celeste queda como acento.',
+        'La luz entra baja y de costado en las dos escenas, para que se note la textura de cada material y los dos espacios se lean como parte de la misma casa.'
       ],
       fotos: [
         { src: 'img/esquicio-cocina.jpg', pie: 'Cocina' },
-        { src: 'img/esquicio-materiales.jpg', pie: 'Moodboard de materiales', fondoBlanco: true },
+        {
+          src: 'img/esquicio-material-board.jpg', pie: 'Material board', fondoBlanco: true,
+          materiales: [
+            ['Madera oscura veteada', 'Muebles', 20.8, 15.1, 'claro'],
+            ['Pintura color crudo', 'Paredes', 32.9, 8.6],
+            ['Acero inoxidable arenado', 'Mesada y salpicadero', 80.6, 23.6],
+            ['Madera espigada', 'Piso', 55.4, 57.3, 'claro'],
+            ['Lino natural', 'Ropa de cama', 12.9, 69.1],
+            ['Lino tostado', 'Cortinas', 17.1, 74.3, 'claro'],
+            ['Esterilla', 'Respaldo de la silla', 78.9, 15.1],
+            ['Laca celeste', 'Banqueta y tiradores', 47.6, 35.4],
+            ['Metal negro', 'Apliques', 60.1, 38]
+          ]
+        },
         { src: 'img/esquicio-dormitorio.jpg', pie: 'Dormitorio' }
       ]
     },
