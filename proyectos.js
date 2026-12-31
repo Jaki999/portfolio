@@ -8,6 +8,7 @@
 //           para ponerle epígrafe a una foto: { src: 'img/casa-1.jpg', pie: 'Cocina' }
 //           si la foto tiene fondo blanco, sumarle fondoBlanco: true y se funde con el color de la página
 //           para un material board, sumarle materiales: [['Nombre', 'Dónde va', x, y]], con x e y en % sobre la foto; 'claro' al final si el número va sobre algo oscuro
+//           para un video: { video: 'img/casa.mp4', src: 'img/casa-video.jpg', pie: 'Recorrido' }; src es la imagen que se ve mientras carga
 //   forma:  solo en side projects, proporción de la foto en la galería: '4/3' apaisada, '3/4' vertical, '1/1' cuadrada
 // En Enchinchada las fotos se recortan solas, desde el centro, para que todas entren en una pantalla.
 // Mientras no haya fotos se muestra un recuadro con una cruz.
@@ -51,7 +52,26 @@ const PROYECTOS = {
         { src: 'img/esquicio-dormitorio.jpg', pie: 'Dormitorio' }
       ]
     },
-    { id: 'side-2', nombre: 'Side project 2', dato: 'Tipo de proyecto', fecha: 'DD.MM.AAAA', texto: 'Qué es y por qué lo hiciste, en una o dos oraciones.', forma: '4/3', fotos: [] },
+    {
+      id: 'set-de-mobiliario', nombre: 'Set de mobiliario', dato: 'Showcase', fecha: '31.12.2026', forma: '16/9',
+      ficha: [
+        ['Tipo', 'Esquicio / Showcase de mobiliario'],
+        ['Fecha', '31.12.2026'],
+        ['Duración', '[2 horas]'],
+        ['Programas', 'Rhino / D5 Render']
+      ],
+      texto: [
+        'Este proyecto es un esquicio de showcase de mobiliario. *El set se diseñó desde cero, a partir de una estética establecida previamente*: cuero y chapa plegada de acero inoxidable.',
+        'Son tres piezas: un sofá de dos cuerpos, uno individual y una mesa ratona. Las tres comparten la misma base, una caja de inoxidable sobre patas cilíndricas. En los sofás, el respaldo es un rollo de cuero acanalado que se sostiene con pletinas y tornillos a la vista.',
+        'Una vez diseñado el mobiliario, se armó el lugar para mostrarlo: un espacio brutalista de hormigón, tan pesado y directo como las piezas.'
+      ],
+      fotos: [
+        { src: 'img/mobiliario-conjunto.jpg', pie: 'Set completo' },
+        { src: 'img/mobiliario-espacio.jpg', pie: 'Espacio' },
+        { src: 'img/mobiliario-detalle.jpg', pie: 'Detalle' },
+        { video: 'img/mobiliario-showcase.mp4', src: 'img/mobiliario-video.jpg', pie: 'Showcase' }
+      ]
+    },
     { id: 'side-3', nombre: 'Side project 3', dato: 'Tipo de proyecto', fecha: 'DD.MM.AAAA', texto: 'Qué es y por qué lo hiciste, en una o dos oraciones.', forma: '3/4', fotos: [] },
     { id: 'side-4', nombre: 'Side project 4', dato: 'Tipo de proyecto', fecha: 'DD.MM.AAAA', texto: 'Qué es y por qué lo hiciste, en una o dos oraciones.', forma: '3/2', fotos: [] }
   ]

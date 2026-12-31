@@ -26,6 +26,7 @@
   const datos = f => typeof f === 'string' ? { src: f } : f || {};
   // Foto con epígrafe. --r es la proporción: con eso el CSS hace que las fotos de una misma fila midan lo mismo de alto
   const figura = (f, nombre, forma) => {
+    if (datos(f).video) return pelicula(datos(f), nombre);
     const { src, pie, fondoBlanco } = datos(f), e = crear('figure', fondoBlanco && 'fundida'), i = foto(src, pie ? `${nombre}: ${pie}` : nombre, forma);
     if (src) {
       const medir = () => e.style.setProperty('--r', i.naturalWidth / i.naturalHeight);
@@ -34,6 +35,25 @@
     e.append(i);
     if (pie) e.append(crear('figcaption', 'dato', pie));
     return datos(f).materiales ? board(e, i, datos(f).materiales) : e;
+  };
+  // Video sin sonido y en bucle: se carga y corre solo cuando está en pantalla, y se puede pausar
+  const pelicula = ({ video, src, pie }, nombre) => {
+    const e = crear('figure', 'pelicula'), v = crear('video', 'foto'), epigrafe = crear('figcaption', 'dato', pie), boton = crear('button', 'dato');
+    v.muted = v.loop = v.playsInline = true;
+    v.preload = 'none'; v.poster = src; v.src = video;
+    v.setAttribute('aria-label', pie ? `${nombre}: ${pie}` : nombre);
+    boton.type = 'button';
+    let pausado = quieto;
+    const rotular = () => { boton.textContent = pausado ? '[Reproducir]' : '[Pausar]'; };
+    const correr = () => { v.play().catch(() => {}); };
+    const alternar = () => { pausado = !pausado; rotular(); if (pausado) v.pause(); else correr(); };
+    boton.addEventListener('click', alternar);
+    v.addEventListener('click', alternar);
+    new IntersectionObserver(([x]) => { if (!x.isIntersecting) v.pause(); else if (!pausado) correr(); }, { threshold: .2 }).observe(v);
+    rotular();
+    epigrafe.append(boton);
+    e.append(v, epigrafe);
+    return e;
   };
   // Material board: números sobre la foto y, al costado, el nombre de cada material. Al señalar uno se marcan los dos
   const board = (e, i, materiales) => {

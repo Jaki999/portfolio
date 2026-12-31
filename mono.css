@@ -89,6 +89,12 @@ mark{padding:.08em .2em;margin:0 -.2em;-webkit-box-decoration-break:clone;box-de
 /* Las demás, de a dos por fila: el ancho sale de la proporción y así todas miden lo mismo de alto */
 .proyecto-fotos{display:flex;flex-wrap:wrap;gap:var(--calle) var(--gap);padding-bottom:var(--calle)}
 .proyecto-fotos figure{flex:calc(var(--r,1.333)*100) 1 calc(var(--r,1.333)*26%)}
+/* Video: a todo el ancho, pero sin pasarse del alto de la pantalla */
+.proyecto-fotos .pelicula{flex:1 1 100%}
+.proyecto .pelicula .foto{aspect-ratio:16/9;max-height:calc(100svh - var(--bar) - 60px);object-fit:cover;cursor:pointer}
+.pelicula figcaption{display:flex;justify-content:space-between;gap:16px}
+.pelicula button{padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.pelicula button:hover{background:var(--acid);color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
 /* Material board: la foto numerada con el mismo ancho que la de arriba y la lista en la columna de la ficha */
 .board{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,min(56%,var(--foto-alto)*1.4)) minmax(0,1fr);gap:var(--calle);align-items:end}
 /* Tope de ancho: la imagen mide 922 px y más grande pierde nitidez */
