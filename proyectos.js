@@ -53,10 +53,10 @@ const PROYECTOS = {
       ]
     },
     {
-      id: 'set-de-mobiliario', nombre: 'Set de mobiliario', dato: 'Showcase', fecha: '31.12.2026', forma: '16/9',
+      id: 'set-de-mobiliario', nombre: 'Set de mobiliario', dato: 'Showcase', fecha: '10.12.2026', forma: '16/9',
       ficha: [
         ['Tipo', 'Esquicio / Showcase de mobiliario'],
-        ['Fecha', '31.12.2026'],
+        ['Fecha', '10.12.2026'],
         ['Duración', '[2 horas]'],
         ['Programas', 'Rhino / D5 Render']
       ],
