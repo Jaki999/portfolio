@@ -61,9 +61,9 @@ const PROYECTOS = {
         ['Programas', 'Rhino / D5 Render']
       ],
       texto: [
-        'Este proyecto es un esquicio de showcase de mobiliario. *El set se diseñó desde cero, a partir de una estética establecida previamente*: cuero y chapa plegada de acero inoxidable.',
-        'Son tres piezas: un sofá de dos cuerpos, uno individual y una mesa ratona. Las tres comparten la misma base, una caja de inoxidable sobre patas cilíndricas. En los sofás, el respaldo es un rollo de cuero acanalado que se sostiene con pletinas y tornillos a la vista.',
-        'Una vez diseñado el mobiliario, se armó el lugar para mostrarlo: un espacio brutalista de hormigón, tan pesado y directo como las piezas.'
+        'Es un esquicio de mobiliario de 2 horas. *Diseñé el set desde cero* a partir de una estética que ya tenía elegida, con cuero y chapa plegada de acero inoxidable.',
+        'Hay un sofá de dos cuerpos, otro individual y una mesa ratona. Comparten la base de inoxidable y las patas cilíndricas. El respaldo es un rollo de cuero que va agarrado a la base con pletinas y tornillos.',
+        'Cuando terminé los muebles armé un espacio brutalista de hormigón para los renders y el video.'
       ],
       fotos: [
         { src: 'img/mobiliario-conjunto.jpg', pie: 'Set completo' },
